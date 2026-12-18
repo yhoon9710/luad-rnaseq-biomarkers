@@ -86,7 +86,7 @@ cox <- map_dfr(genes, function(g) {
   d$group <- factor(ifelse(x > median(x), "High", "Low"), c("Low", "High"))
   fit <- survfit(Surv(time, event) ~ group, data = d)
   km  <- ggsurvplot(fit, data = d, pval = TRUE, risk.table = TRUE, xlab = "Months",
-                    title = paste0(pretty[g], " expression in LUAD tumors (median split)"),
+                    title = paste0(pretty[g], " (median split)"),
                     palette = c("#2c6fbb", "#c0392b"))
   png(paste0("results/figures/km_yanglab_", g, ".png"), width = 2000, height = 2000, res = 300)
   print(km)
