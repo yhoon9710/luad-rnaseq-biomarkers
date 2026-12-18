@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
-# Download paired-end FASTQ for each run in config/samples.tsv and subsample
-# to N read pairs so the pipeline runs on a laptop. Same seed for R1/R2 keeps pairs in sync.
+# Download the first N read pairs of each SRA run in config/samples.tsv.
+# fastq-dump -X streams only the reads it needs, so we never download the full
+# multi-GB run. (These are the first N reads, not a random sample -- fine for a
+# pipeline demonstration; use the full run for real quantification.)
 set -euo pipefail
 
 SAMPLES=${1:-config/samples.tsv}
@@ -12,20 +14,20 @@ mkdir -p "$OUT" "$TMP"
 grep -v '^#' "$SAMPLES" | tail -n +2 | while IFS=$'\t' read -r sample condition patient srr; do
   [[ -z "${sample:-}" ]] && continue
   if [[ -s "$OUT/${sample}_R1.fastq.gz" ]]; then
-    echo "[skip] $sample"; continue
+    echo "[skip] $sample (already downloaded)"; continue
   fi
-  echo "[fetch] $sample <- $srr"
-  prefetch "$srr" -O "$TMP"
-  fasterq-dump --split-files --threads 4 -O "$TMP" "$TMP/$srr"
-  seqtk sample -s42 "$TMP/${srr}_1.fastq" "$N" | gzip > "$OUT/${sample}_R1.fastq.gz"
-  seqtk sample -s42 "$TMP/${srr}_2.fastq" "$N" | gzip > "$OUT/${sample}_R2.fastq.gz"
-  rm -rf "$TMP/${srr}"*
+  echo "[fetch] $sample <- $srr (first $N read pairs)"
+  fastq-dump --split-files -X "$N" -O "$TMP" "$srr"
+  gzip -c "$TMP/${srr}_1.fastq" > "$OUT/${sample}_R1.fastq.gz"
+  gzip -c "$TMP/${srr}_2.fastq" > "$OUT/${sample}_R2.fastq.gz"
+  rm -f "$TMP/${srr}"_*.fastq
 done
 
-# Transcriptome reference for Salmon (once)
+# Transcriptome reference for Salmon (downloaded once)
 mkdir -p resources
 if [[ ! -s resources/gencode.transcripts.fa.gz ]]; then
-  wget -O resources/gencode.transcripts.fa.gz \
+  echo "[fetch] GENCODE human transcriptome"
+  wget -q --show-progress -O resources/gencode.transcripts.fa.gz \
     https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_human/release_46/gencode.v46.transcripts.fa.gz
 fi
 echo "done"

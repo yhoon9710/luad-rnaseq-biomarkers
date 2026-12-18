@@ -1,0 +1,17 @@
+Module	Section	Sample Name	Source
+Salmon	all_sections	P1_T	/home/yhoon/luad-rnaseq-biomarkers/results/salmon/P1_T/libParams/flenDist.txt
+Salmon	all_sections	P2_T	/home/yhoon/luad-rnaseq-biomarkers/results/salmon/P2_T/libParams/flenDist.txt
+Salmon	all_sections	P2_N	/home/yhoon/luad-rnaseq-biomarkers/results/salmon/P2_N/libParams/flenDist.txt
+Salmon	all_sections	P1_N	/home/yhoon/luad-rnaseq-biomarkers/results/salmon/P1_N/libParams/flenDist.txt
+fastp	all_sections	P1_N	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastp/P1_N.fastp.json
+fastp	all_sections	P1_T	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastp/P1_T.fastp.json
+fastp	all_sections	P2_N	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastp/P2_N.fastp.json
+fastp	all_sections	P2_T	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastp/P2_T.fastp.json
+FastQC	all_sections	P1_N_R1	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastqc/P1_N_R1_fastqc.zip
+FastQC	all_sections	P1_N_R2	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastqc/P1_N_R2_fastqc.zip
+FastQC	all_sections	P1_T_R1	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastqc/P1_T_R1_fastqc.zip
+FastQC	all_sections	P1_T_R2	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastqc/P1_T_R2_fastqc.zip
+FastQC	all_sections	P2_N_R1	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastqc/P2_N_R1_fastqc.zip
+FastQC	all_sections	P2_N_R2	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastqc/P2_N_R2_fastqc.zip
+FastQC	all_sections	P2_T_R1	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastqc/P2_T_R1_fastqc.zip
+FastQC	all_sections	P2_T_R2	/home/yhoon/luad-rnaseq-biomarkers/results/qc/fastqc/P2_T_R2_fastqc.zip

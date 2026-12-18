@@ -1,0 +1,5 @@
+Sample	Passed Filter	Low Quality	Too Many N	Low Complexity	Too Short	Too Long
+P1_N	3210768.0	788034.0	1198.0	nan	0.0	0.0
+P1_T	3213498.0	785606.0	896.0	nan	0.0	0.0
+P2_N	3086498.0	912274.0	1228.0	nan	0.0	0.0
+P2_T	3222800.0	776562.0	638.0	nan	0.0	0.0

@@ -25,7 +25,7 @@ rule fastqc_raw:
     threads: 2
     log: "logs/fastqc/{s}.log"
     shell:
-        "fastqc -t {threads} -o results/qc/fastqc {input.r1} {input.r2} &> {log}"
+        "mkdir -p results/qc/fastqc && fastqc -t {threads} --outdir results/qc/fastqc {input.r1} {input.r2} &> {log}"
 
 
 rule fastp:
